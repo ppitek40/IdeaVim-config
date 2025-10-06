@@ -1,0 +1,4 @@
+{
+  "keyMappings": "# Insert your preferred key mappings here.\nunmap f\nunmap F\nunmap yf\nmap c LinkHints.activateMode\nmap C LinkHints.activateModeToOpenInNewTab\nmap yc LinkHints.activateModeToCopyLinkUrl",
+  "settingsVersion": "2.3"
+}

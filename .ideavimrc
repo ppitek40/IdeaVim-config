@@ -1,0 +1,112 @@
+" .ideavimrc is a configuration file for IdeaVim plugin. It uses
+"   the same commands as the original .vimrc configuration.
+" You can find a list of commands here: https://jb.gg/h38q75
+" Find more examples here: https://jb.gg/share-ideavimrc
+
+" Worth reading:
+" https://github.com/fabriciorby/.dotfiles/blob/master/.ideavimrc
+
+" sets the leader key
+let mapleader=" "
+
+set showmode
+" sets the minimum number of lines under and over cursor
+set scrolloff=5
+
+" Do incremental searching.
+set incsearch
+
+" ignore case during search
+set ignorecase
+
+" smart case
+set smartcaseo
+
+" sets highlited search results
+set hlsearch
+
+" Sets relative numbers
+set relativenumber
+
+" Sets the ideaVim icon to gray
+set ideastatusicon=gray
+
+" Sets the smart idea joins with j
+set ideajoin
+
+" Use different cursors for modes
+set guicursor
+
+" sneak
+set sneak
+
+" which-key
+set which-key
+let g:WhichKey_FontSize = 20
+set timeoutlen=5000
+
+" quick-scope
+set quickscope
+let g:qs_highlight_on_keys = ['f', 'F', 't', 'T']
+
+" Don't use Ex mode, use Q for formatting.
+map Q gq
+imap jk <Esc>
+imap kj <Esc>
+
+" Center screen when jumping to next match
+nnoremap n nzz
+nnoremap N Nzz
+vnoremap n nzz
+vnoremap N Nzz
+
+" Center screen when moving up and down
+nnoremap <C-u> <C-u>zz
+nnoremap <C-o> <C-o>zz
+vnoremap <C-u> <C-u>zz
+vnoremap <C-o> <C-o>zz
+
+" have x (removes single character) not go into the default registry
+nnoremap x "_x
+" Make X an operator that removes without placing text in the default registry
+nmap X "_d
+nmap XX "_dd
+vmap X "_d
+vmap x "_d
+
+" yank/paste to/from system clipboard
+map <leader>y "*y
+map <leader>p "*p
+set clipboard=unnamed
+" --- Enable IdeaVim plugins https://jb.gg/ideavim-plugins
+
+" Highlight copied text
+Plug 'machakann/vim-highlightedyank'
+" Commentary plugin
+Plug 'tpope/vim-commentary'
+Plug 'easymotion/vim-easymotion'
+Plug 'tpope/vim-surround'
+Plug 'preservim/nerdtree'
+
+"" -- Map IDE actions to IdeaVim -- https://jb.gg/abva4t
+"" Map \r to the Reformat Code action
+"map \r <Action>(ReformatCode)
+
+"" Map <leader>d to start debug
+"map <leader>d <Action>(Debug)
+
+"" Map \b to toggle the breakpoint on the current line
+nmap gh <Action>(QuickJavaDoc)
+nmap gi <Action>(GotoImplementation)
+nmap gy <Action>(ShowErrorDescription)
+map \b <Action>(ToggleLineBreakpoint)
+nmap / <Action>(Find)
+
+" Refactorings
+nmap <leader>rd <Action>(SafeDelete)
+
+" Tests
+nmap <leader>tr <Action>(RiderUnitTestRunContextAction)
+
+" Sweep AI Tab completion mapping
+nmap <Tab> :action dev.sweep.assistant.autocomplete.edit.AcceptEditCompletionAction<CR>
