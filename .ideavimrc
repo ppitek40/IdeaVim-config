@@ -51,8 +51,6 @@ let g:qs_highlight_on_keys = ['f', 'F', 't', 'T']
 
 " Don't use Ex mode, use Q for formatting.
 map Q gq
-imap jk <Esc>
-imap kj <Esc>
 
 " Center screen when jumping to next match
 nnoremap n nzz
@@ -99,11 +97,16 @@ Plug 'preservim/nerdtree'
 nmap gh <Action>(QuickJavaDoc)
 nmap gi <Action>(GotoImplementation)
 nmap gy <Action>(ShowErrorDescription)
+nmap gu <Action>(GotoDeclaration)
 map \b <Action>(ToggleLineBreakpoint)
 nmap / <Action>(Find)
+nmap <leader>ld <Action>(EditorDuplicate)
+nmap <leader>s <Action>(SaveDocument)
 
 " Refactorings
 nmap <leader>rd <Action>(SafeDelete)
+nmap <leader>ri <Action>(ExtractInterface)
+nmap <leader>ru <Action>(MembersPullUp)
 
 " Tests
 nmap <leader>tr <Action>(RiderUnitTestRunContextAction)
