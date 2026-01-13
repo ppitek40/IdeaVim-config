@@ -49,6 +49,10 @@ set timeoutlen=5000
 set quickscope
 let g:qs_highlight_on_keys = ['f', 'F', 't', 'T']
 
+" after block yank and paste, move cursor to the end of operated text and don't override register
+vnoremap p "_dP`]
+nnoremap p p`]
+
 " Don't use Ex mode, use Q for formatting.
 map Q gq
 
@@ -107,6 +111,12 @@ nmap <leader>s <Action>(SaveDocument)
 nmap <leader>rd <Action>(SafeDelete)
 nmap <leader>ri <Action>(ExtractInterface)
 nmap <leader>ru <Action>(MembersPullUp)
+
+" Visuals
+nnoremap <c-z> :action ToggleDistractionFreeMode<CR>
+
+" Terminal
+nmap <leader>ot <Action>(Terminal.OpenInReworkedTerminal)
 
 " Tests
 nmap <leader>tr <Action>(RiderUnitTestRunContextAction)
