@@ -45,6 +45,10 @@ set which-key
 let g:WhichKey_FontSize = 20
 set timeoutlen=5000
 
+" nerdtree
+set NERDTree
+nmap <leader>nn :NERDTree<CR>
+
 " quick-scope
 set quickscope
 let g:qs_highlight_on_keys = ['f', 'F', 't', 'T']
@@ -98,10 +102,16 @@ Plug 'preservim/nerdtree'
 "map <leader>d <Action>(Debug)
 
 "" Map \b to toggle the breakpoint on the current line
+" Navigating
 nmap gh <Action>(QuickJavaDoc)
 nmap gi <Action>(GotoImplementation)
 nmap gy <Action>(ShowErrorDescription)
 nmap gu <Action>(GotoDeclaration)
+nmap <leader>q <Action>(CloseEditor)
+"nnoremap <TAB> :action PreviousTab<CR>
+"nnoremap <s-TAB> :action NextTab<CR>
+nnoremap <c-m> :action MoveEditorToOppositeTabGroup<CR>
+
 map \b <Action>(ToggleLineBreakpoint)
 nmap / <Action>(Find)
 nmap <leader>ld <Action>(EditorDuplicate)
@@ -111,6 +121,7 @@ nmap <leader>s <Action>(SaveDocument)
 nmap <leader>rd <Action>(SafeDelete)
 nmap <leader>ri <Action>(ExtractInterface)
 nmap <leader>ru <Action>(MembersPullUp)
+nmap <leader>rn <Action>(RenameElement)
 
 " Visuals
 nnoremap <c-z> :action ToggleDistractionFreeMode<CR>
